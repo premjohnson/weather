@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nimbus - Simple Weather App</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="weather-clear-day">
+    <div class="bg-overlay"></div>
+
+    <!-- Main Unified Weather Card -->
+    <div id="current-weather-card" class="weather-app fade-in">
+        
+        <!-- Header: Logo, Search & Controls -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M17.5 19A3.5 3.5 0 0 0 21 15.5c0-2.79-2.54-4.5-5-4.5-.42 0-.83.07-1.22.2A7 7 0 0 0 3 11.5c0 3.59 2.91 6.5 6.5 6.5h8Z"/>
+                </svg>
+                <h1 class="logo-text">Nimbus</h1>
+            </div>
+
+            <!-- Search Area inside Header for space optimization -->
+            <div class="search-container">
+                <div class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search city..." autocomplete="off">
+                    <button id="geo-btn" class="btn-icon" title="Use current location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <div id="suggestions" class="search-suggestions hidden"></div>
+            </div>
+
+            <!-- Unit Selector -->
+            <div class="settings-area">
+                <button id="unit-toggle" class="btn-toggle" aria-label="Toggle Temperature Unit">
+                    <span class="unit-label active" id="unit-c">&deg;C</span>
+                    <span class="unit-divider">|</span>
+                    <span class="unit-label" id="unit-f">&deg;F</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Weather Content Grid -->
+        <main class="weather-content">
+            
+            <!-- Left: Current Info -->
+            <section class="current-info-panel">
+                <div class="location-details">
+                    <h2 id="location-name">Loading...</h2>
+                    <p id="current-date">-- -- ----</p>
+                </div>
+                
+                <div class="temp-display-row">
+                    <div class="temp-val-wrapper">
+                        <span id="current-temp" class="temp-val">--</span>
+                        <span class="temp-deg">&deg;</span>
+                    </div>
+                    <div id="weather-icon-container" class="weather-icon-large">
+                        <!-- SVG injected by JS -->
+                    </div>
+                </div>
+
+                <div class="weather-desc-row">
+                    <p id="weather-description" class="weather-desc">Retrieving weather info...</p>
+                    <div class="temp-extremes">
+                        <span>H: <strong id="temp-max">--</strong>&deg;</span>
+                        <span class="dot-divider">&bull;</span>
+                        <span>L: <strong id="temp-min">--</strong>&deg;</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Weather Stats Grid (Feels like, Humidity, Wind, UV Index) -->
+            <section class="stats-panel">
+                <div class="stats-grid">
+                    <!-- Feels Like -->
+                    <div class="stat-item">
+                        <span class="stat-label">Feels Like</span>
+                        <span id="feels-like" class="stat-value">--&deg;</span>
+                    </div>
+
+                    <!-- Humidity -->
+                    <div class="stat-item">
+                        <span class="stat-label">Humidity</span>
+                        <span id="humidity" class="stat-value">--%</span>
+                    </div>
+
+                    <!-- Wind Speed -->
+                    <div class="stat-item">
+                        <span class="stat-label">Wind</span>
+                        <span id="wind-speed" class="stat-value">-- km/h</span>
+                    </div>
+
+                    <!-- UV Index -->
+                    <div class="stat-item">
+                        <span class="stat-label">UV Index</span>
+                        <span id="uv-index" class="stat-value">--</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom section: Hourly and Weekly forecasts side-by-side or stacked -->
+        <section class="forecasts-section">
+            <!-- Hourly Forecast -->
+            <div class="hourly-forecast-box">
+                <h3 class="section-title">Hourly Forecast</h3>
+                <div id="hourly-track" class="hourly-track scrollbar-custom">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- 7-Day Forecast -->
+            <div class="daily-forecast-box">
+                <h3 class="section-title">7-Day Forecast</h3>
+                <div id="daily-list" class="daily-list">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="card-footer">
+            <p>Powered by Open-Meteo &bull; Designed with &hearts;</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
